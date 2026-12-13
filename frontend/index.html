@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Server Monitoring Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>NETWATCH</h2>
+
+    <p class="sidebar-label">MONITORING</p>
+    <a class="active" href="/">Dashboard</a>
+
+    <p class="sidebar-footer">IT Infrastructure Monitor</p>
+</div>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <h1>Monitoring Dashboard</h1>
+            <p>Monitor your servers, websites and APIs.</p>
+        </div>
+
+        <span class="live-indicator">● Monitoring System</span>
+    </header>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Targets</p>
+            <h2 id="totalTargets">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Online</p>
+            <h2 class="online" id="onlineTargets">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Offline</p>
+            <h2 class="offline" id="offlineTargets">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Not Checked</p>
+            <h2 id="uncheckedTargets">0</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <h2>Monitored Targets</h2>
+
+            <button onclick="loadDashboard()">
+                Refresh
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Type</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Response</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="targetsTable">
+                    <tr>
+                        <td colspan="7">Loading targets...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Add Monitoring Target</h2>
+
+        <form id="targetForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Target Name</label>
+                    <input
+                        type="text"
+                        id="targetName"
+                        placeholder="Google DNS"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>IP Address / URL</label>
+                    <input
+                        type="text"
+                        id="targetAddress"
+                        placeholder="8.8.8.8 or https://example.com"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Target Type</label>
+
+                    <select id="targetType">
+                        <option value="Server">Server</option>
+                        <option value="Website">Website</option>
+                        <option value="API">API</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Monitoring Method</label>
+
+                    <select id="monitoringMethod">
+                        <option value="ICMP">ICMP Ping</option>
+                        <option value="HTTP">HTTP / HTTPS</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Add Monitoring Target
+            </button>
+
+            <p id="formMessage"></p>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Recent Monitoring Results</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Status</th>
+                        <th>Response Time</th>
+                        <th>HTTP Code</th>
+                        <th>Checked At</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultsTable">
+                    <tr>
+                        <td colspan="5">Loading results...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
